@@ -1,0 +1,56 @@
+You are building a Chrome extension called **Fake Twitter Account Detector**.
+
+🧠 **Goal**:
+Detect potentially fake or suspicious Twitter accounts by analyzing profile data using heuristics.
+
+---
+
+📦 **Project Structure**:
+
+- `manifest.json`: Chrome extension config (MV3).
+- `content.js`: Injected into Twitter profile pages to extract profile details.
+- `popup/popup.html`: UI for users to scan Twitter accounts.
+- `popup/popup.js`: Sends messages to `content.js` and displays results.
+- `background.js`: Service worker (used minimally).
+- `icons/`: Folder for extension icons.
+
+---
+
+🧪 **Heuristics used to detect fake accounts**:
+- ❌ No profile picture or using default avatar.
+- 📉 Very low follower count or bad follower/following ratio.
+- 🗓️ Recently joined Twitter (e.g. joined within the last year).
+- ✍️ No bio or suspiciously short bio.
+- 🏷️ Not a verified account.
+
+Each heuristic contributes a certain weight to a **suspicion score** (out of 100). Higher score = higher likelihood of being fake.
+
+---
+
+🔍 **Features**:
+- Add "Scan Profile" button in popup.
+- Analyze currently open Twitter profile tab.
+- Show Trust Score (100 - suspicion score) and heuristic breakdown.
+- Clear messages if content script isn't available or fails.
+
+---
+
+💡 **Next Steps / Suggestions**:
+- Add support for Twitter’s dynamic page navigation using `MutationObserver`.
+- Include ML model later to refine trust score (optional).
+- Export scan results to JSON or download PDF.
+- Support batch scanning of followers/following (future).
+
+---
+
+🧱 Start by scaffolding:
+- `manifest.json` with permissions and content script.
+- `content.js` with DOM selectors to extract Twitter profile info.
+- `popup.html` + `popup.js` for the user interface.
+
+Then, connect everything using `chrome.runtime.sendMessage` and `onMessage` in both `popup.js` and `content.js`.
+
+---
+
+🎯 Final Outcome:
+A Chrome extension that helps users determine whether a Twitter profile is likely fake or real using visible public information and simple AI-free heuristics.
